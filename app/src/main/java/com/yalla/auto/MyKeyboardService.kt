@@ -1,6 +1,8 @@
+
 package com.yalla.auto
 
 import android.inputmethodservice.InputMethodService
+import android.graphics.Color
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
@@ -8,18 +10,18 @@ import android.widget.TextView
 
 class MyKeyboardService : InputMethodService() {
 
-    private var numberText = ""
-    private var handler = android.os.Handler()
-
     override fun onCreateInputView(): View {
 
         val main = LinearLayout(this)
         main.orientation = LinearLayout.VERTICAL
-        main.setPadding(5, 5, 5, 5)
+        main.setPadding(6, 6, 6, 6)
+        main.setBackgroundColor(Color.LTGRAY)
 
         val title = TextView(this)
-        title.text = "YALLA AUTO KEYBOARD"
-        title.textSize = 18f
+        title.text = "YALLA KEYBOARD"
+        title.textSize = 20f
+        title.setTextColor(Color.BLACK)
+        title.gravity = android.view.Gravity.CENTER
         main.addView(title)
 
         val rows = listOf(
@@ -31,27 +33,24 @@ class MyKeyboardService : InputMethodService() {
 
         for (row in rows) {
             val line = LinearLayout(this)
+            line.orientation = LinearLayout.HORIZONTAL
 
             for (char in row) {
                 val button = Button(this)
                 button.text = char.toString()
+                button.textSize = 16f
+                button.setTextColor(Color.BLACK)
 
                 button.setOnClickListener {
-                    if (char.isDigit()) {
-                        numberText += char
-                    } else {
-                        currentInputConnection?.commitText(
-                            char.toString(), 1
-                        )
-                    }
+                    currentInputConnection?.commitText(
+                        char.toString(), 1
+                    )
                 }
 
                 line.addView(
                     button,
                     LinearLayout.LayoutParams(
-                        0,
-                        55,
-                        1f
+                        0, 55, 1f
                     )
                 )
             }
